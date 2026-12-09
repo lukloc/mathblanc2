@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Révision brevet blanc maths</title>
+<meta name="claude:search" content="Fiche de révision interactive pour un brevet blanc de mathématiques de 3e : fractions, puissances, notation scientifique, grandeurs composées, Pythagore, Thalès, triangles semblables, calcul littéral et statistiques. On y lit le cours résumé, des modèles de rédaction, un QCM corrigé et des exercices à rédiger avec corrigés. Style cahier quadrillé à l'encre bleue.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calme, net, d'élève à élève — on révise vite et bien la veille.
+   IDEA: un cahier de maths quadrillé, écrit à l'encre bleue, avec une marge rouge.
+   PICTURE: la figure de Thalès tracée « au stylo » en tête ; puis le QCM lui-même.
+   COLOUR and TYPE: papier blanc, encre bleue #2456c9, marge rouge, surligneur jaune ; Lexend + Caveat.
+   LAYOUT: une colonne de cahier, sections ancrées, cartes d'exercices empilées. */
+:root{color-scheme:light dark;--bg:light-dark(#fdfdfb,#11151d);--ink:light-dark(#1b2333,#e6eaf2);--soft:light-dark(#5b6476,#9aa4b6);--pen:light-dark(#2456c9,#86a8ff);--red:light-dark(#d4473b,#ff7a6e);--hi:light-dark(#fff1a6,#4a431a);--card:light-dark(#ffffff,#181d27);--line:light-dark(#dfe6f3,#262d3b);--ok:light-dark(#1f8a4c,#5fd08f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Lexend,"DejaVu Sans",system-ui,sans-serif;overflow-x:clip;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:24px 24px}
+h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0 0 .5em}h2{font-size:clamp(26px,4vw,36px)}h3{font-size:19px;margin-top:1.2em}
+.wrap{max-width:900px;margin:0 auto;padding:0 max(4vw,16px);border-left:2px solid var(--red)}
+.pen{font-family:Caveat,"Comic Sans MS",cursive;color:var(--pen);font-size:1.35em;line-height:1.1}
+mark{background:var(--hi);color:inherit;padding:0 .15em;border-radius:2px}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;margin:0 .15em;font-size:.95em}.fr i{font-style:normal;padding:0 .2em}.fr i:first-child{border-bottom:1.5px solid currentColor}
+.box{background:var(--card);border:1.5px solid var(--ink);padding:12px 16px;margin:10px 0;border-radius:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:36px 0 20px}.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center}
+header h1{font-size:clamp(32px,5.5vw,50px)}header p{margin:.3em 0;color:var(--soft)}
+.fig svg{width:100%;height:auto;display:block}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1.5px solid var(--ink);display:flex;gap:4px;overflow-x:auto;padding:8px max(4vw,16px)}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:9px 13px;border-radius:999px;font-weight:600;font-size:15px}nav a:hover,nav a:focus-visible{background:var(--hi);outline:none}
+.score{margin-left:auto;flex:none;padding:9px 6px;font-size:15px;color:var(--pen);font-weight:700}
+@media(max-width:600px){.top{grid-template-columns:1fr}.fig{max-width:320px}}
+</style>
+<header class="wrap">
+ <div class="top">
+  <div>
+   <h1>Brevet blanc de maths : révision express</h1>
+   <p>Chapitres 1, 2, 3 et 6, d'après tes cours. Plan pour ce soir, cours résumé, modèles de rédaction, QCM corrigé et exercices à rédiger.</p>
+   <p class="pen">Objectif : 1 h de travail, puis au lit !</p>
+  </div>
+  <div class="fig" aria-hidden="true">
+   <svg viewBox="0 0 320 230" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M150 18 L40 205 L268 205 Z" stroke="currentColor" stroke-width="2.2"/>
+    <path d="M95 112 L205 112" stroke="var(--pen)" stroke-width="3"/>
+    <path d="M138 104l8 8-8 8M184 197l8 8-8 8" stroke="var(--red)" stroke-width="2"/>
+    <g fill="currentColor" stroke="none" font-family="Lexend,sans-serif" font-size="17" font-weight="600">
+     <text x="143" y="12">A</text><text x="76" y="112">M</text><text x="212" y="112">N</text><text x="22" y="220">B</text><text x="272" y="220">C</text></g>
+    <text x="16" y="60" fill="var(--pen)" font-family="Caveat,cursive" font-size="24">(MN) // (BC)</text>
+    <text x="316" y="60" text-anchor="end" fill="var(--pen)" font-family="Caveat,cursive" font-size="19">AM/AB = AN/AC</text>
+   </svg>
+  </div>
+ </div>
+</header>
+<nav aria-label="Sections"><a href="#plan">Plan</a><a href="#cours">Cours</a><a href="#rediger">Rédiger</a><a href="#qcm">QCM</a><a href="#exos">À rédiger</a><a href="#pieges">Pièges</a><span class="score" id="sc">QCM : 0 / 0</span></nav>
+
+<style>
+section{padding:34px 0 10px}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.steps li{display:grid;grid-template-columns:78px minmax(0,1fr);gap:14px;background:var(--card);border:1.5px solid var(--ink);padding:12px 14px;border-radius:3px}
+.steps b.t{font-size:22px;color:var(--pen);white-space:nowrap}
+</style>
+<section class="wrap" id="plan">
+ <h2>Le plan pour ce soir</h2>
+ <ol class="steps">
+  <li><b class="t">10 min</b><div><b>Lis les modèles de rédaction</b> (Pythagore, Thalès et leurs réciproques). C'est là qu'on gagne ou perd le plus de points au brevet.</div></li>
+  <li><b class="t">15 min</b><div><b>QCM</b> : clique « Mélanger » et fais-en environ 30, sans regarder le cours. Ensuite, filtre le chapitre où tu as le plus d'erreurs.</div></li>
+  <li><b class="t">25 min</b><div><b>Rédige 4 exercices sur papier</b> : un Pythagore, une réciproque de Thalès, un calcul littéral, une statistique. Compare au corrigé, phrase par phrase.</div></li>
+  <li><b class="t">10 min</b><div><b>Relis la section Pièges</b> et le cours des chapitres où tu as eu des erreurs. Puis dodo : le sommeil fixe ce que tu as révisé.</div></li>
+  <li><b class="t">Demain</b><div>5 min au petit-déj : relis les formules surlignées en jaune. Prends calculatrice, règle, équerre, compas.</div></li>
+ </ol>
+</section>
+
+<style>
+.ch{background:var(--card);border:1.5px solid var(--ink);border-radius:3px;margin:14px 0;padding:6px 18px 14px}
+.ch>summary{cursor:pointer;font-weight:700;font-size:19px;padding:10px 0;list-style-position:outside}
+.ch ul{padding-left:1.2em;margin:.3em 0}.ch li{margin:.25em 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15px}td,th{border:1px solid var(--soft);padding:5px 8px;text-align:left}th{background:var(--hi)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 26px}@media(max-width:600px){.two{grid-template-columns:1fr}}
+</style>
+<section class="wrap" id="cours">
+ <h2>Le cours, en résumé</h2>
+ <details class="ch" open><summary>Chap. 1 : Fractions, puissances, notation scientifique, grandeurs composées</summary>
+  <div class="two"><div>
+  <h3>Fractions</h3>
+  <ul><li><b>Simplifier</b> : diviser le haut et le bas par le même nombre. <span class="fr"><i>210</i><i>270</i></span> = <span class="fr"><i>7</i><i>9</i></span></li>
+  <li><b>Multiplier</b> : <mark><span class="fr"><i>a</i><i>b</i></span> × <span class="fr"><i>c</i><i>d</i></span> = <span class="fr"><i>a × c</i><i>b × d</i></span></mark> (simplifie avant de multiplier).</li>
+  <li><b>Diviser</b> = multiplier par l'inverse : <mark><span class="fr"><i>a</i><i>b</i></span> ÷ <span class="fr"><i>c</i><i>d</i></span> = <span class="fr"><i>a</i><i>b</i></span> × <span class="fr"><i>d</i><i>c</i></span></mark></li>
+  <li><b>Additionner / soustraire</b> : même dénominateur d'abord, puis on additionne les numérateurs et on garde le dénominateur.</li>
+  <li><b>Prendre une fraction d'une quantité</b> : on multiplie. <span class="fr"><i>2</i><i>3</i></span> de 30 = 20.</li></ul>
+  <h3>Puissances</h3>
+  <ul><li>a<sup>n</sup> = a × a × … × a (n facteurs). <mark>a<sup>0</sup> = 1, a<sup>1</sup> = a, a<sup>−n</sup> = <span class="fr"><i>1</i><i>a<sup>n</sup></i></span></mark></li>
+  <li><mark>a<sup>n</sup> × a<sup>p</sup> = a<sup>n+p</sup> ; <span class="fr"><i>a<sup>n</sup></i><i>a<sup>p</sup></i></span> = a<sup>n−p</sup> ; (a<sup>n</sup>)<sup>p</sup> = a<sup>n×p</sup></mark></li>
+  <li>Nombre négatif : exposant <b>pair</b> → résultat positif, exposant <b>impair</b> → négatif. (−3)<sup>4</sup> = 81 mais −3<sup>4</sup> = −81.</li></ul>
+  </div><div>
+  <h3>Notation scientifique</h3>
+  <ul><li><mark>a × 10<sup>n</sup> avec 1 ≤ a &lt; 10</mark>. Ex. : 0,4 × 10<sup>−5</sup> = 4 × 10<sup>−6</sup> ; 11,3 × 10<sup>8</sup> = 1,13 × 10<sup>9</sup>.</li>
+  <li>× 10<sup>n</sup> : virgule de n rangs vers la droite ; × 10<sup>−n</sup> : vers la gauche.</li>
+  <li>Ordre de grandeur : la puissance de 10 la plus proche (609 547 200 ≈ 6 × 10<sup>8</sup> → ordre 10<sup>9</sup> selon ton cours).</li></ul>
+  <h3>Préfixes à connaître</h3>
+  <table><tr><th>T</th><th>G</th><th>M</th><th>k</th><th>m</th><th>µ</th><th>n</th></tr><tr><td>10<sup>12</sup></td><td>10<sup>9</sup></td><td>10<sup>6</sup></td><td>10<sup>3</sup></td><td>10<sup>−3</sup></td><td>10<sup>−6</sup></td><td>10<sup>−9</sup></td></tr></table>
+  <h3>Grandeurs composées</h3>
+  <ul><li><b>Produits</b> : aire (cm²), volume (m³), <mark>E = P × t</mark> (W × h = Wh). 100 W × 12 h = 1 200 Wh = 1,2 kWh.</li>
+  <li><b>Quotients</b> : <mark>v = <span class="fr"><i>d</i><i>t</i></span></mark>, débit = <span class="fr"><i>volume</i><i>temps</i></span>, densité = <span class="fr"><i>habitants</i><i>aire</i></span>.</li>
+  <li><b>km/h → m/s</b> : diviser par 3,6 (×1000 m, ÷3600 s). 320 km/h ≈ 88,9 m/s.</li>
+  <li><b>m³/h → L/min</b> : ×1000 puis ÷60. 1,5 m³/h = 25 L/min.</li></ul>
+  </div></div>
+ </details>
+ <details class="ch" open><summary>Chap. 2 : Pythagore, Thalès, triangles semblables</summary>
+  <div class="two"><div>
+  <h3>Pythagore</h3>
+  <ul><li><b>Théorème</b> (pour <u>calculer une longueur</u>) : si le triangle est rectangle, <mark>hypoténuse² = somme des carrés des deux autres côtés</mark>.</li>
+  <li><b>Réciproque</b> (pour <u>prouver qu'il est rectangle</u>) : si le plus grand côté² = somme des carrés des deux autres, le triangle est rectangle, au sommet <b>opposé</b> au plus grand côté.</li>
+  <li>Si l'égalité est fausse : le triangle n'est pas rectangle.</li></ul>
+  <h3>Triangles semblables</h3>
+  <ul><li>Semblables = <b>mêmes angles</b> (même forme). Il suffit de montrer que <mark>2 angles sont égaux deux à deux</mark> (le 3e suit, car la somme fait 180°).</li>
+  <li>Semblables ⟺ longueurs des côtés <b>proportionnelles</b>. Côtés homologues = côtés opposés aux angles égaux.</li></ul>
+  </div><div>
+  <h3>Thalès</h3>
+  <ul><li><b>Théorème</b> (pour <u>calculer</u>) : A, M, B et A, N, C alignés, (MN) // (BC), alors <mark><span class="fr"><i>AM</i><i>AB</i></span> = <span class="fr"><i>AN</i><i>AC</i></span> = <span class="fr"><i>MN</i><i>BC</i></span></mark>. Marche aussi en « papillon ».</li>
+  <li><b>Réciproque</b> (pour <u>prouver que deux droites sont parallèles</u>) : points alignés <b>dans le même ordre</b> et <span class="fr"><i>AM</i><i>AB</i></span> = <span class="fr"><i>AN</i><i>AC</i></span> → (MN) // (BC).</li>
+  <li>Pour comparer deux fractions : calcule les deux en décimal, ou fais les produits en croix (3,3 × 3,6 = 11,88 = 4,4 × 2,7).</li>
+  <li><b>Agrandissement / réduction</b> : k = <span class="fr"><i>AM</i><i>AB</i></span>. k &gt; 1 : agrandissement ; k &lt; 1 : réduction.</li></ul>
+  </div></div>
+ </details>
+ <details class="ch" open><summary>Chap. 3 : Calcul littéral et identités remarquables</summary>
+  <div class="two"><div>
+  <h3>Développer (produit → somme)</h3>
+  <ul><li>k(a + b) = ka + kb</li><li>(a + b)(c + d) = ac + ad + bc + bd</li>
+  <li><mark>(a + b)² = a² + 2ab + b²</mark></li><li><mark>(a − b)² = a² − 2ab + b²</mark></li><li><mark>(a + b)(a − b) = a² − b²</mark></li>
+  <li>Un <b>−</b> devant une parenthèse change <b>tous</b> les signes : −(3x − 7) = −3x + 7.</li></ul>
+  </div><div>
+  <h3>Factoriser (somme → produit)</h3>
+  <ul><li>Facteur commun : ab + ac = a(b + c). (x + 4)(1 − 3x) + 5(x + 4) = (x + 4)(6 − 3x)</li>
+  <li>Identités à l'envers : x² + 8x + 16 = (x + 4)² ; 9x² − 6x + 1 = (3x − 1)² ; 16x² − 49 = (4x + 7)(4x − 7)</li>
+  <li>Vérifie toujours en redéveloppant de tête.</li></ul>
+  </div></div>
+ </details>
+ <details class="ch" open><summary>Chap. 6 : Statistiques</summary>
+  <div class="two"><div>
+  <ul><li><b>Effectif</b> d'une valeur = combien de fois elle apparaît ; effectif total = nombre d'individus.</li>
+  <li><b>Fréquence</b> = <span class="fr"><i>effectif de la valeur</i><i>effectif total</i></span>, entre 0 et 1 (× 100 pour un %). 12 filles sur 30 → 0,4 = 40 %.</li>
+  <li><b>Moyenne</b> = somme des valeurs ÷ effectif total.</li>
+  <li><b>Moyenne pondérée</b> = <mark>(valeur × effectif + …) ÷ effectif total</mark>.</li></ul>
+  </div><div>
+  <ul><li><b>Médiane</b> : <mark>on range dans l'ordre croissant d'abord !</mark> Effectif impair (n) : valeur en position <span class="fr"><i>n + 1</i><i>2</i></span>. Effectif pair : moyenne des deux valeurs du milieu.</li>
+  <li><b>Étendue</b> = plus grande valeur − plus petite.</li>
+  <li><b>Diagrammes</b> : circulaire = proportions (angle proportionnel à l'effectif, 360° au total) ; barres = répartitions ; histogramme = classes ; courbe = évolutions.</li></ul>
+  </div></div>
+ </details>
+</section>
+
+<style>
+.model{background:var(--card);border:1.5px solid var(--ink);border-radius:3px;padding:6px 18px 14px;margin:14px 0}
+.model h3{margin-top:.6em}.model .pen{font-size:1.45em;line-height:1.3;margin:.2em 0}
+.tip{color:var(--soft);font-size:15px;margin:.4em 0 0}
+</style>
+<section class="wrap" id="rediger">
+ <h2>Comment rédiger : les modèles</h2>
+ <p>La rédaction rapporte des points même si le calcul est faux. Toujours 3 temps : <mark>1. ce que je sais</mark> → <mark>2. le théorème que j'utilise</mark> → <mark>3. le calcul et la phrase de conclusion</mark>.</p>
+ <div class="model"><h3>Pythagore : calculer une longueur</h3>
+  <p class="pen">Le triangle ABC est rectangle en B, donc d'après le théorème de Pythagore :<br>AC² = AB² + BC²<br>AC² = 6² + 8² = 36 + 64 = 100<br>AC = √100 = 10 cm.</p>
+  <p class="tip">Pour un côté de l'angle droit : AB² = AC² − BC². Si la racine ne tombe pas juste, écris ≈ (par exemple MG = √200 ≈ 14,1).</p></div>
+ <div class="model"><h3>Réciproque de Pythagore : prouver qu'un triangle est rectangle</h3>
+  <p class="pen">Dans le triangle RST, le plus grand côté est [RT].<br>D'une part : RT² = 15² = 225.<br>D'autre part : RS² + ST² = 9² + 12² = 81 + 144 = 225.<br>Donc RT² = RS² + ST². D'après la réciproque du théorème de Pythagore, le triangle RST est rectangle en S.</p>
+  <p class="tip">Calcule les deux côtés séparément (« d'une part / d'autre part ») : n'écris pas « = » avant d'avoir vérifié. Si c'est différent : « RT² ≠ RS² + ST², donc le triangle n'est pas rectangle » (on dit aussi « d'après la contraposée du théorème de Pythagore »).</p></div>
+ <div class="model"><h3>Thalès : calculer une longueur</h3>
+  <p class="pen">Les points A, M, B et A, N, C sont alignés et les droites (MN) et (BC) sont parallèles.<br>D'après le théorème de Thalès : AM/AB = AN/AC = MN/BC<br>soit 3/7,5 = 2/AC = MN/10.<br>AC = 7,5 × 2 ÷ 3 = 5 cm et MN = 3 × 10 ÷ 7,5 = 4 cm.</p>
+  <p class="tip">Écris d'abord les trois rapports avec les lettres, puis remplace par les nombres, puis fais un produit en croix.</p></div>
+ <div class="model"><h3>Réciproque de Thalès : prouver que deux droites sont parallèles</h3>
+  <p class="pen">Les points A, M, B d'une part et A, N, C d'autre part sont alignés dans le même ordre.<br>AM/AB = 2/5 = 0,4 et AN/AC = 3,2/8 = 0,4.<br>Donc AM/AB = AN/AC. D'après la réciproque du théorème de Thalès, les droites (MN) et (BC) sont parallèles.</p>
+  <p class="tip">N'oublie jamais « dans le même ordre ». Si les rapports sont différents : les droites ne sont pas parallèles.</p></div>
+ <div class="model"><h3>Triangles semblables</h3>
+  <p class="pen">Dans ABC, Â = 55° et B̂ = 75°. Dans IJK, Î = 55° et Ĵ = 75°.<br>Les triangles ABC et IJK ont deux angles égaux deux à deux, donc ils sont semblables.</p></div>
+ <div class="model"><h3>Médiane</h3>
+  <p class="pen">On range la série : 4 – 6 – 7 – 12 – 13 – 17 – 18 – 18.<br>L'effectif total est 8 (pair), la médiane est la moyenne des 4e et 5e valeurs :<br>(12 + 13) ÷ 2 = 12,5.</p></div>
+</section>
+
+<style>
+.q{background:var(--card);border:1.5px solid var(--ink);border-radius:3px;padding:14px 16px;margin:12px 0}
+.q .n{font-weight:700;color:var(--pen);margin-right:.3em}.q p{margin:0 0 10px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}@media(max-width:600px){.opts{grid-template-columns:1fr}}
+.opts button{font:inherit;font-size:16px;text-align:left;min-height:44px;padding:8px 12px;border:1.5px solid var(--soft);border-radius:3px;background:var(--bg);color:var(--ink);cursor:pointer}
+.opts button:hover:not(:disabled),.opts button:focus-visible{border-color:var(--pen);outline:none}
+.opts button.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--bg))}.opts button.bad{border-color:var(--red);background:color-mix(in srgb,var(--red) 14%,var(--bg))}
+.ex{margin:10px 0 0;font-size:15px;display:none}.q.done .ex{display:block}.ex b{color:var(--ok)}.q.wrong .ex b{color:var(--red)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}.btn{font:inherit;font-weight:600;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--ink);background:var(--hi);color:var(--ink);cursor:pointer}
+.key{display:none}#flt .btn{background:var(--card)}#flt .btn.on{background:var(--pen);color:var(--bg);border-color:var(--pen)}
+</style>
+<section class="wrap" id="qcm">
+ <h2 id="qh">QCM</h2>
+ <div class="bar" id="flt"><button class="btn on" type="button" data-c="">Tous</button><button class="btn" type="button" data-c="Chap. 1">Chap. 1</button><button class="btn" type="button" data-c="Chap. 2">Chap. 2</button><button class="btn" type="button" data-c="Chap. 3">Chap. 3</button><button class="btn" type="button" data-c="Chap. 6">Chap. 6</button></div>
+ <div class="bar"><button class="btn" id="mix" type="button">Mélanger</button><button class="btn" id="reset" type="button">Recommencer</button><button class="btn" id="onlyBad" type="button">Revoir mes erreurs</button><span id="sc2" class="pen"></span></div>
+ <div id="qs"></div>
+ <div class="key box" id="key"></div>
+</section>
+
+<style>
+.ans{margin-top:10px}.ans>summary{cursor:pointer;font-weight:600;color:var(--pen);min-height:44px;display:flex;align-items:center}.ans .pen{font-size:1.35em;line-height:1.3}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:1px 9px;border-radius:999px;background:var(--hi);margin-right:6px}
+</style>
+<section class="wrap" id="exos">
+ <h2 id="wh">Exercices à rédiger</h2>
+ <p>Fais-les <b>sur papier</b>, en rédigeant comme le jour J, puis ouvre le corrigé.</p>
+ <div id="ws"></div>
+</section>
+
+<style>
+.pit{list-style:none;padding:0;display:grid;gap:10px}.pit li{background:var(--card);border:1.5px solid var(--ink);border-left:6px solid var(--red);padding:10px 14px;border-radius:3px}
+footer{padding:30px 0 50px;color:var(--soft);font-size:14px}
+</style>
+<section class="wrap" id="pieges">
+ <h2>Pièges et erreurs à éviter</h2>
+ <p>Les deux premiers viennent de tes propres notes.</p>
+ <ul class="pit">
+  <li><b>(−5)<sup>−4</sup> = + <span class="fr"><i>1</i><i>625</i></span></b>, pas −<span class="fr"><i>1</i><i>625</i></span> : exposant pair, donc le résultat est positif.</li>
+  <li><b>√200 ≈ 14,1</b> et pas « = 14,1 » : dès que tu arrondis, écris ≈ et précise l'arrondi (au dixième…).</li>
+  <li>−3<sup>4</sup> = −81 mais (−3)<sup>4</sup> = 81 : le carré ne s'applique qu'à ce qui est juste devant.</li>
+  <li>(a + b)² ≠ a² + b² : n'oublie pas le double produit 2ab.</li>
+  <li>Un « − » devant une parenthèse change tous les signes à l'intérieur.</li>
+  <li>Médiane : toujours ranger la série avant de chercher le milieu.</li>
+  <li>Pythagore : l'hypoténuse est en face de l'angle droit et c'est le plus grand côté.</li>
+  <li>Réciproque de Thalès : écrire « alignés dans le même ordre ».</li>
+  <li>Notation scientifique : le nombre devant doit être entre 1 et 10 (10 exclu).</li>
+  <li>Toujours une unité et une phrase de conclusion.</li>
+ </ul>
+</section>
+<footer class="wrap">Fait d'après tes cours de 3e (chapitres 1, 2, 3 et 6). Bonne chance pour le brevet blanc !</footer>
+
+<script>
+{
+const F=(a,b)=>`<span class="fr"><i>${a}</i><i>${b}</i></span>`;
+const Q=[
+["Chap. 1","(−5)<sup>−4</sup> = ?",["−"+F(1,625),F(1,625),"−625","20"],1,"Exposant pair, donc résultat positif : (−5)<sup>−4</sup> = 1 ÷ (−5)<sup>4</sup> = 1/625."],
+["Chap. 1","−3<sup>4</sup> = ?",["81","−81","−12","12"],1,"La puissance s'applique au 3 seulement : −(3 × 3 × 3 × 3) = −81."],
+["Chap. 1","2<sup>5</sup> × 2<sup>3</sup> = ?",["2<sup>15</sup>","4<sup>8</sup>","2<sup>8</sup>","2<sup>2</sup>"],2,"a<sup>n</sup> × a<sup>p</sup> = a<sup>n+p</sup> : 5 + 3 = 8."],
+["Chap. 1",F("10<sup>7</sup>","10<sup>−2</sup>")+" = ?",["10<sup>5</sup>","10<sup>9</sup>","10<sup>−14</sup>","10<sup>−9</sup>"],1,"a<sup>n</sup> ÷ a<sup>p</sup> = a<sup>n−p</sup> : 7 − (−2) = 9."],
+["Chap. 1","0,000 45 en notation scientifique :",["45 × 10<sup>−5</sup>","4,5 × 10<sup>−4</sup>","4,5 × 10<sup>4</sup>","0,45 × 10<sup>−3</sup>"],1,"Le nombre devant doit être entre 1 et 10 : 4,5, et on a décalé la virgule de 4 rangs."],
+["Chap. 1","23,5 × 10<sup>6</sup> en notation scientifique :",["2,35 × 10<sup>5</sup>","235 × 10<sup>5</sup>","2,35 × 10<sup>7</sup>","23,5 × 10<sup>6</sup>"],2,"23,5 = 2,35 × 10, donc 2,35 × 10<sup>7</sup>."],
+["Chap. 1","5 Mo = ?",["5 × 10<sup>3</sup> octets","5 × 10<sup>6</sup> octets","5 × 10<sup>9</sup> octets","5 × 10<sup>−6</sup> octets"],1,"méga = 10<sup>6</sup>."],
+["Chap. 1",F(2,3)+" ÷ "+F(4,9)+" = ?",[F(8,27),F(3,2),F(2,3),F(6,12)],1,"Diviser = multiplier par l'inverse : 2/3 × 9/4 = 18/12 = 3/2."],
+["Chap. 1","72 km/h en m/s :",["7,2 m/s","20 m/s","259,2 m/s","12 m/s"],1,"72 ÷ 3,6 = 20 m/s."],
+["Chap. 1","Un radiateur de 2 000 W fonctionne 30 min. Énergie consommée ?",["60 000 Wh","1 000 Wh","4 000 Wh","66,7 Wh"],1,"E = P × t avec t en heures : 2 000 × 0,5 = 1 000 Wh = 1 kWh."],
+["Chap. 3","(x − 3)² = ?",["x² − 9","x² + 9","x² − 6x + 9","x² − 6x − 9"],2,"(a − b)² = a² − 2ab + b² : x² − 2 × x × 3 + 9."],
+["Chap. 3","(2x + 1)(x − 4) = ?",["2x² − 7x − 4","2x² − 4","2x² + 9x − 4","2x² − 8x − 4"],0,"2x² − 8x + x − 4 = 2x² − 7x − 4."],
+["Chap. 3","Factoriser x² − 25 :",["(x − 5)²","(x + 5)(x − 5)","x(x − 25)","(x − 25)(x + 1)"],1,"a² − b² = (a + b)(a − b) avec a = x, b = 5."],
+["Chap. 3","Factoriser 9x² + 12x + 4 :",["(3x + 4)²","(9x + 2)²","(3x + 2)²","(3x + 2)(3x − 2)"],2,"9x² = (3x)², 4 = 2², 2 × 3x × 2 = 12x."],
+["Chap. 3","−(4x − 7) + 2x = ?",["−2x − 7","−2x + 7","6x − 7","−6x + 7"],1,"−4x + 7 + 2x = −2x + 7."],
+["Chap. 2","Pour prouver qu'un triangle est rectangle, j'utilise…",["le théorème de Pythagore","la réciproque de Pythagore","le théorème de Thalès","la réciproque de Thalès"],1,"Le théorème sert à calculer ; la réciproque sert à prouver qu'il est rectangle."],
+["Chap. 2","Pour prouver que deux droites sont parallèles, j'utilise…",["le théorème de Thalès","la réciproque de Thalès","le théorème de Pythagore","les triangles semblables"],1,"Réciproque de Thalès, avec « alignés dans le même ordre »."],
+["Chap. 2","Un triangle a pour côtés 6, 8 et 10 cm. Il est…",["rectangle","pas rectangle","isocèle","on ne peut pas savoir"],0,"10² = 100 et 6² + 8² = 36 + 64 = 100 : égalité, donc rectangle."],
+["Chap. 2","Triangle ABC rectangle en A, AB = 5, AC = 12. BC = ?",["17","13","√119","7"],1,"BC² = 25 + 144 = 169, BC = 13."],
+["Chap. 2","(MN) // (BC), AM = 4, AB = 10, AN = 6. AC = ?",["2,4","15","12","8"],1,"4/10 = 6/AC donc AC = 10 × 6 ÷ 4 = 15."],
+["Chap. 2","AM/AB = 0,4. Le triangle AMN est…",["un agrandissement de ABC","une réduction de ABC de rapport 0,4","égal à ABC","rectangle"],1,"k = 0,4 &lt; 1 : réduction."],
+["Chap. 6","Médiane de 3 – 5 – 7 – 8 – 12 – 15 :",["7","8","7,5","8,3"],2,"Effectif 6 (pair) : (7 + 8) ÷ 2 = 7,5."],
+["Chap. 6","Notes : 10 (2 fois) et 16 (3 fois). Moyenne ?",["13","13,6","26","14"],1,"(10 × 2 + 16 × 3) ÷ 5 = 68 ÷ 5 = 13,6."],
+["Chap. 6","Étendue de 4 – 9 – 2 – 15 – 7 :",["11","13","7","15"],1,"15 − 2 = 13."],
+["Chap. 1",F(3,4)+" + "+F(5,6)+" = ?",[F(8,10),F(19,12),F(15,24),F(8,24)],1,"Même dénominateur 12 : 9/12 + 10/12 = 19/12."],
+["Chap. 1",F(5,7)+" − "+F(3,14)+" = ?",[F(2,7),F(1,2),F(2,14),F(3,7)],1,"10/14 − 3/14 = 7/14 = 1/2."],
+["Chap. 1",F(7,3)+" × "+F(9,14)+" = ?",[F(3,2),F(16,17),F(2,3),F(63,17)],0,"7 × 9 ÷ (3 × 14) = 63/42 = 3/2 (simplifier par 21)."],
+["Chap. 1","Simplifier "+F(84,126)+" :",[F(2,3),F(3,4),F(7,9),F(4,7)],0,"84 = 42 × 2 et 126 = 42 × 3."],
+["Chap. 1",F(3,5)+" de 40 = ?",["24","15","8","66,7"],0,"40 × 3 ÷ 5 = 24."],
+["Chap. 1","−"+F(2,3)+" × "+F(9,4)+" = ?",["−"+F(3,2),F(3,2),"−"+F(6,7),"−"+F(2,3)],0,"−18/12 = −3/2 (signe − car un seul facteur négatif)."],
+["Chap. 1","1 − "+F(2,5)+" ÷ 4 = ?",[F(3,20),F(9,10),F(3,5),F(1,10)],1,"Priorité à la division : 2/5 ÷ 4 = 2/20 = 1/10, puis 1 − 1/10 = 9/10."],
+["Chap. 1","10<sup>−3</sup> = ?",["0,001","−1 000","0,000 1","−30"],0,"10<sup>−3</sup> = 1 ÷ 1 000 = 0,001."],
+["Chap. 1","(2<sup>3</sup>)<sup>2</sup> = ?",["2<sup>5</sup>","2<sup>6</sup>","2<sup>9</sup>","4<sup>6</sup>"],1,"(a<sup>n</sup>)<sup>p</sup> = a<sup>n×p</sup> : 3 × 2 = 6, donc 64."],
+["Chap. 1","5<sup>0</sup> = ?",["0","1","5","50"],1,"Tout nombre non nul à la puissance 0 vaut 1."],
+["Chap. 1","3<sup>−2</sup> = ?",["−9","−6",F(1,9),F(1,6)],2,"3<sup>−2</sup> = 1 ÷ 3² = 1/9."],
+["Chap. 1","(−2)<sup>3</sup> = ?",["8","−8","−6","6"],1,"Exposant impair : négatif. (−2)(−2)(−2) = −8."],
+["Chap. 1","(−1)<sup>101</sup> = ?",["1","−1","101","−101"],1,"Exposant impair, donc −1."],
+["Chap. 1","10<sup>5</sup> × 10<sup>−8</sup> = ?",["10<sup>−40</sup>","10<sup>3</sup>","10<sup>−3</sup>","10<sup>13</sup>"],2,"5 + (−8) = −3."],
+["Chap. 1",F("7<sup>4</sup>","7<sup>6</sup>")+" = ?",["7<sup>2</sup>",F(1,49),"7<sup>10</sup>","49"],1,"7<sup>4−6</sup> = 7<sup>−2</sup> = 1/49."],
+["Chap. 1","0,072 en notation scientifique :",["72 × 10<sup>−3</sup>","7,2 × 10<sup>−2</sup>","7,2 × 10<sup>2</sup>","0,72 × 10<sup>−1</sup>"],1,"7,2 est entre 1 et 10 ; virgule décalée de 2 rangs."],
+["Chap. 1","3,4 × 10<sup>−3</sup> = ?",["3 400","0,003 4","0,034","0,000 34"],1,"Virgule de 3 rangs vers la gauche."],
+["Chap. 1","(4 × 10<sup>5</sup>) × (3 × 10<sup>−2</sup>) = ?",["1,2 × 10<sup>4</sup>","12 × 10<sup>−10</sup>","1,2 × 10<sup>3</sup>","7 × 10<sup>3</sup>"],0,"4 × 3 = 12 et 10<sup>5−2</sup> = 10<sup>3</sup> : 12 × 10<sup>3</sup> = 1,2 × 10<sup>4</sup>."],
+["Chap. 1",F("6 × 10<sup>8</sup>","2 × 10<sup>3</sup>")+" = ?",["3 × 10<sup>5</sup>","3 × 10<sup>11</sup>","4 × 10<sup>5</sup>","12 × 10<sup>11</sup>"],0,"6 ÷ 2 = 3 et 10<sup>8−3</sup> = 10<sup>5</sup>."],
+["Chap. 1","Ordre de grandeur de 3 800 000 :",["10<sup>3</sup>","10<sup>6</sup>","10<sup>7</sup>","10<sup>5</sup>"],1,"3,8 × 10<sup>6</sup>, et 3,8 est plus proche de 1 que de 10."],
+["Chap. 1","250 µm = ?",["2,5 × 10<sup>−4</sup> m","2,5 × 10<sup>−6</sup> m","2,5 × 10<sup>4</sup> m","250 × 10<sup>−3</sup> m"],0,"µ = 10<sup>−6</sup> : 250 × 10<sup>−6</sup> = 2,5 × 10<sup>−4</sup> m."],
+["Chap. 1","4 To = ?",["4 × 10<sup>9</sup> octets","4 × 10<sup>12</sup> octets","4 × 10<sup>6</sup> octets","4 × 10<sup>15</sup> octets"],1,"téra = 10<sup>12</sup>."],
+["Chap. 1","7 ms = ?",["7 × 10<sup>3</sup> s","7 × 10<sup>−3</sup> s","7 × 10<sup>−6</sup> s","0,7 s"],1,"milli = 10<sup>−3</sup>."],
+["Chap. 1","90 km/h en m/s :",["25 m/s","324 m/s","9 m/s","15 m/s"],0,"90 ÷ 3,6 = 25 m/s."],
+["Chap. 1","15 m/s en km/h :",["4,2 km/h","54 km/h","150 km/h","900 km/h"],1,"m/s → km/h : × 3,6. 15 × 3,6 = 54."],
+["Chap. 1","Une voiture fait 150 km en 2 h 30 min. Vitesse moyenne ?",["60 km/h","75 km/h","65,2 km/h","50 km/h"],0,"2 h 30 = 2,5 h. 150 ÷ 2,5 = 60 km/h."],
+["Chap. 1","1 h 45 min = ? h",["1,45 h","1,75 h","1,4 h","1,8 h"],1,"45 min = 45/60 h = 0,75 h."],
+["Chap. 1","Combien de temps pour 210 km à 70 km/h ?",["3 h","2 h 30 min","14 700 h","20 min"],0,"t = d ÷ v = 210 ÷ 70 = 3 h."],
+["Chap. 1","Un robinet remplit 60 L en 4 min. Débit ?",["240 L/min","15 L/min","0,07 L/min","64 L/min"],1,"Débit = volume ÷ temps = 60 ÷ 4."],
+["Chap. 1","3 m³/h en L/min :",["50 L/min","180 L/min","0,05 L/min","3 000 L/min"],0,"3 000 L ÷ 60 min = 50 L/min."],
+["Chap. 1","Lampe de 60 W allumée 5 h. Énergie ?",["0,3 kWh","12 Wh","300 kWh","3 kWh"],0,"60 × 5 = 300 Wh = 0,3 kWh."],
+["Chap. 1","2 000 habitants sur 40 km². Densité ?",["80 000 hab/km²","50 hab/km²","0,02 hab/km²","2 040 hab/km²"],1,"2 000 ÷ 40 = 50 hab/km²."],
+["Chap. 1","Une vitesse est une grandeur…",["simple","produit","quotient","sans unité"],2,"v = d ÷ t : c'est un quotient de deux grandeurs."],
+["Chap. 1","Une énergie en Wh est une grandeur…",["quotient","produit","simple","statistique"],1,"E = P × t : produit d'une puissance par un temps."],
+["Chap. 2","ABC est rectangle en C. L'hypoténuse est…",["[AC]","[BC]","[AB]","on ne sait pas"],2,"L'hypoténuse est le côté en face de l'angle droit."],
+["Chap. 2","DEF rectangle en D, DE = 8, EF = 17. DF = ?",["15","9","≈ 18,8","25"],0,"EF est l'hypoténuse : DF² = 289 − 64 = 225, DF = 15."],
+["Chap. 2","Un triangle a pour côtés 5, 7 et 9 cm. Il est…",["rectangle","pas rectangle","équilatéral","rectangle et isocèle"],1,"9² = 81 et 5² + 7² = 74 : différent, donc pas rectangle."],
+["Chap. 2","Un rectangle mesure 5 cm sur 12 cm. Sa diagonale mesure…",["17 cm","13 cm","√119 cm","7 cm"],1,"25 + 144 = 169, √169 = 13."],
+["Chap. 2","IJK rectangle en J, IJ = 4, JK = 7. IK ≈ ?",["8,1","11","5,7","65"],0,"IK² = 16 + 49 = 65, IK = √65 ≈ 8,1."],
+["Chap. 2","Triangle 7, 24, 25 : est-il rectangle ?",["oui","non","seulement s'il est isocèle","on ne peut pas savoir"],0,"25² = 625 et 7² + 24² = 49 + 576 = 625."],
+["Chap. 2","(MN) // (BC), AM = 6, AB = 9, BC = 12. MN = ?",["8","18","4","13,5"],0,"6/9 = MN/12, MN = 6 × 12 ÷ 9 = 8."],
+["Chap. 2","Configuration papillon, (MN) // (BC), AM = 2, AB = 5, AN = 3. AC = ?",["7,5","1,2","6","10"],0,"2/5 = 3/AC, AC = 5 × 3 ÷ 2 = 7,5."],
+["Chap. 2","Points alignés dans le même ordre, AM/AB = 3/5 et AN/AC = 4/7. (MN) et (BC) sont…",["parallèles","pas parallèles","perpendiculaires","on ne peut pas savoir"],1,"3/5 = 0,6 et 4/7 ≈ 0,571 : rapports différents."],
+["Chap. 2","Même ordre, AM = 4,5, AB = 7,5, AN = 3, AC = 5. (MN) et (BC) sont…",["parallèles","pas parallèles","sécantes en A","on ne peut pas savoir"],0,"4,5/7,5 = 0,6 et 3/5 = 0,6 : égaux, réciproque de Thalès."],
+["Chap. 2","AMN est une réduction de ABC de rapport 0,5 et BC = 9. MN = ?",["18","4,5","8,5","9,5"],1,"MN = 0,5 × 9 = 4,5."],
+["Chap. 2","Agrandissement de coefficient 2,5 : un côté de 4 cm devient…",["6,5 cm","10 cm","1,6 cm","8 cm"],1,"4 × 2,5 = 10 cm."],
+["Chap. 2","ABC a des angles de 40° et 60° ; DEF de 60° et 80°. Ils sont…",["semblables","pas semblables","égaux","on ne peut pas savoir"],0,"Le 3e angle de ABC = 180 − 40 − 60 = 80° : mêmes angles."],
+["Chap. 2","ABC a des angles de 50° et 70° ; DEF de 50° et 50°. Ils sont…",["semblables","pas semblables","isocèles tous les deux","rectangles"],1,"ABC : 50°, 70°, 60°. DEF : 50°, 50°, 80°. Angles différents."],
+["Chap. 2","Triangles de côtés 3, 4, 5 et 6, 8, 10. Coefficient d'agrandissement ?",["2","3","0,5","1,5"],0,"6/3 = 8/4 = 10/5 = 2."],
+["Chap. 2","La somme des angles d'un triangle vaut…",["90°","180°","360°","ça dépend"],1,"Toujours 180°."],
+["Chap. 2","M milieu de [AB], N milieu de [AC], BC = 10. MN = ?",["10","20","5","2,5"],2,"Théorème des milieux : (MN) // (BC) et MN = BC ÷ 2."],
+["Chap. 3","3(2x − 5) = ?",["6x − 5","6x − 15","5x − 15","6x + 15"],1,"3 × 2x − 3 × 5."],
+["Chap. 3","−2(x − 4) = ?",["−2x − 8","−2x + 8","2x − 8","−2x − 4"],1,"−2 × (−4) = +8."],
+["Chap. 3","(x + 2)(x + 5) = ?",["x² + 10","x² + 7x + 10","x² + 10x + 7","2x + 7"],1,"x² + 5x + 2x + 10."],
+["Chap. 3","(3x − 2)(x + 1) = ?",["3x² + x − 2","3x² − 2","3x² + 5x − 2","3x² − x − 2"],0,"3x² + 3x − 2x − 2."],
+["Chap. 3","(x + 6)² = ?",["x² + 36","x² + 12x + 36","x² + 6x + 36","2x + 12"],1,"a² + 2ab + b² : x² + 2 × 6 × x + 36."],
+["Chap. 3","(2x − 3)² = ?",["4x² − 9","4x² − 12x + 9","2x² − 12x + 9","4x² − 6x + 9"],1,"(2x)² − 2 × 2x × 3 + 3²."],
+["Chap. 3","(5x + 1)(5x − 1) = ?",["25x² − 1","25x² + 1","5x² − 1","25x² − 10x − 1"],0,"(a + b)(a − b) = a² − b²."],
+["Chap. 3","Factoriser 6x + 18 :",["6(x + 18)","6(x + 3)","3(2x + 3)","6x(1 + 3)"],1,"6 est le facteur commun : 6 × x + 6 × 3."],
+["Chap. 3","Factoriser 5x² − 10x :",["5x(x − 2)","5(x² − 2)","x(5x − 2)","5x(x − 10)"],0,"Facteur commun 5x."],
+["Chap. 3","Factoriser x² − 10x + 25 :",["(x + 5)²","(x − 5)²","(x − 5)(x + 5)","(x − 25)²"],1,"a² − 2ab + b² = (a − b)² avec a = x, b = 5."],
+["Chap. 3","Factoriser 4x² − 9 :",["(2x − 3)²","(4x − 3)(4x + 3)","(2x − 3)(2x + 3)","(2x − 9)(2x + 1)"],2,"(2x)² − 3² = (2x − 3)(2x + 3)."],
+["Chap. 3","Factoriser (x + 1)(x − 3) + (x + 1)(2x + 5) :",["(x + 1)(3x + 2)","(x + 1)(x + 8)","(x + 1)(3x − 8)","(x + 1)²(3x + 2)"],0,"(x + 1)[(x − 3) + (2x + 5)] = (x + 1)(3x + 2)."],
+["Chap. 3","Valeur de 3x² − 2x pour x = −2 :",["16","8","−16","40"],0,"3 × (−2)² − 2 × (−2) = 12 + 4 = 16."],
+["Chap. 3","Réduire 4x − 7 + 2x² − x + 3 :",["2x² + 3x − 4","2x² + 5x − 10","6x² − 4","5x² − 4"],0,"2x² + (4x − x) + (−7 + 3)."],
+["Chap. 3","(x − 4)² − x² = ?",["−16","−8x + 16","16","−8x − 16"],1,"x² − 8x + 16 − x² = −8x + 16."],
+["Chap. 6","Moyenne de 12 – 15 – 9 – 14 :",["12","12,5","13","50"],1,"50 ÷ 4 = 12,5."],
+["Chap. 6","Médiane de 11 – 4 – 8 – 15 – 2 :",["8","15","4","7"],0,"Rangée : 2 – 4 – 8 – 11 – 15. La 3e valeur."],
+["Chap. 6","Médiane de 5 – 9 – 12 – 20 :",["9","12","10,5","11,5"],2,"Effectif pair : (9 + 12) ÷ 2 = 10,5."],
+["Chap. 6","9 élèves sur 36 font du foot. Fréquence ?",["25 %","9 %","4 %","36 %"],0,"9 ÷ 36 = 0,25 = 25 %."],
+["Chap. 6","Une fréquence de 0,15 correspond à…",["1,5 %","15 %","0,15 %","150 %"],1,"0,15 × 100 = 15 %."],
+["Chap. 6","Diagramme circulaire : 20 élèves sur 60. Angle du secteur ?",["20°","60°","120°","90°"],2,"20/60 = 1/3 et 360 ÷ 3 = 120°."],
+["Chap. 6","Notes : 8 (1 fois), 12 (2 fois), 14 (1 fois). Moyenne ?",["11,5","11,3","12","34"],0,"(8 + 24 + 14) ÷ 4 = 46 ÷ 4 = 11,5."],
+["Chap. 6","Étendue de 3 – 8 – (−2) – 10 :",["8","12","7","10"],1,"10 − (−2) = 12."],
+["Chap. 6","Pour montrer une évolution dans le temps, on utilise…",["un diagramme circulaire","un graphique (courbe)","un histogramme","un tableau de fréquences"],1,"Ton cours : le graphique montre les évolutions."],
+["Chap. 6","La moyenne de 4 notes vaut 11. La somme des notes vaut…",["11","44","15","2,75"],1,"Somme = moyenne × effectif = 11 × 4."],
+["Chap. 6","Série de 11 valeurs rangées. La médiane est la…",["5e valeur","6e valeur","moyenne des 5e et 6e","11e valeur"],1,"(11 + 1) ÷ 2 = 6."],
+["Chap. 6","« Le sport pratiqué » est un caractère…",["quantitatif","qualitatif","numérique","continu"],1,"Ce n'est pas un nombre : qualitatif."],
+["Chap. 6","Notes 10 – 10 – 10, on ajoute un 20. Nouvelle moyenne ?",["15","12,5","10","13,3"],1,"(30 + 20) ÷ 4 = 12,5."]
+];
+const W=[
+["Pythagore","Le triangle ABC est rectangle en B, avec AB = 6 cm et BC = 8 cm. Calculer AC.","Le triangle ABC est rectangle en B, donc d'après le théorème de Pythagore :<br>AC² = AB² + BC² = 36 + 64 = 100<br>AC = √100 = 10 cm."],
+["Pythagore","Le triangle DEF est rectangle en E, avec DF = 13 cm et DE = 5 cm. Calculer EF.","Le triangle DEF est rectangle en E, donc d'après le théorème de Pythagore :<br>DF² = DE² + EF², soit EF² = DF² − DE² = 169 − 25 = 144<br>EF = √144 = 12 cm."],
+["Réciproque de Pythagore","Le triangle KLM a pour côtés KL = 5 cm, LM = 6 cm et KM = 8 cm. Est-il rectangle ?","Le plus grand côté est [KM].<br>D'une part KM² = 64. D'autre part KL² + LM² = 25 + 36 = 61.<br>KM² ≠ KL² + LM², donc le triangle KLM n'est pas rectangle."],
+["Thalès","Les points A, M, B et A, N, C sont alignés, (MN) // (BC). AM = 3 cm, AB = 7,5 cm, AN = 2 cm, BC = 10 cm. Calculer AC et MN.","Les points A, M, B et A, N, C sont alignés et (MN) // (BC).<br>D'après le théorème de Thalès : AM/AB = AN/AC = MN/BC, soit 3/7,5 = 2/AC = MN/10.<br>AC = 7,5 × 2 ÷ 3 = 5 cm ; MN = 3 × 10 ÷ 7,5 = 4 cm."],
+["Réciproque de Thalès","A, M, B et A, N, C sont alignés dans cet ordre. AM = 2 cm, AB = 5 cm, AN = 3,2 cm, AC = 8 cm. Les droites (MN) et (BC) sont-elles parallèles ?","Les points A, M, B et A, N, C sont alignés dans le même ordre.<br>AM/AB = 2/5 = 0,4 et AN/AC = 3,2/8 = 0,4. Donc AM/AB = AN/AC.<br>D'après la réciproque du théorème de Thalès, (MN) // (BC)."],
+["Calcul littéral","Développer et réduire : A = (x + 5)² − (x − 2)(x + 3).","(x + 5)² = x² + 10x + 25<br>(x − 2)(x + 3) = x² + 3x − 2x − 6 = x² + x − 6<br>A = x² + 10x + 25 − x² − x + 6 = 9x + 31."],
+["Calcul littéral","Factoriser : B = (x − 1)(2x + 3) − (x − 1)(x + 4).","Facteur commun (x − 1) :<br>B = (x − 1)[(2x + 3) − (x + 4)] = (x − 1)(2x + 3 − x − 4)<br>B = (x − 1)(x − 1) = (x − 1)²."],
+["Puissances","Calculer C = (3 × 10<sup>4</sup> × 8 × 10<sup>−6</sup>) ÷ (6 × 10<sup>−3</sup>) et donner le résultat en notation scientifique.","C = (3 × 8 ÷ 6) × 10<sup>4 − 6 − (−3)</sup> = 4 × 10<sup>1</sup> = 40."],
+["Statistiques","Série : 8 – 12 – 5 – 14 – 9 – 12 – 16. Calculer la moyenne (au centième), la médiane et l'étendue.","Moyenne = 76 ÷ 7 ≈ 10,86.<br>Série rangée : 5 – 8 – 9 – 12 – 12 – 14 – 16. Effectif 7 (impair) : médiane = 4e valeur = 12.<br>Étendue = 16 − 5 = 11."],
+["Grandeurs composées","Un cycliste parcourt 45 km en 1 h 30 min. Calculer sa vitesse moyenne en km/h puis en m/s (au dixième).","1 h 30 min = 1,5 h. v = d ÷ t = 45 ÷ 1,5 = 30 km/h.<br>30 km/h = 30 000 m ÷ 3 600 s ≈ 8,3 m/s."],
+["Pythagore","Une échelle de 5 m est appuyée contre un mur vertical. Son pied est à 1,4 m du mur. À quelle hauteur arrive-t-elle ?","Le mur est perpendiculaire au sol : le triangle est rectangle, l'échelle est l'hypoténuse.<br>D'après le théorème de Pythagore : 5² = 1,4² + h², donc h² = 25 − 1,96 = 23,04.<br>h = √23,04 = 4,8 m."],
+["Réciproque de Pythagore","ABC est un triangle avec AB = 8 cm, BC = 15 cm et AC = 17 cm. Est-il rectangle ?","Le plus grand côté est [AC].<br>D'une part AC² = 289. D'autre part AB² + BC² = 64 + 225 = 289.<br>Donc AC² = AB² + BC². D'après la réciproque du théorème de Pythagore, ABC est rectangle en B."],
+["Thalès (papillon)","Les points M, A, B et N, A, C sont alignés, (MN) // (BC). AM = 3 cm, AB = 5 cm, AN = 2,4 cm, BC = 6 cm. Calculer AC et MN.","Les points M, A, B et N, A, C sont alignés et (MN) // (BC).<br>D'après le théorème de Thalès : AM/AB = AN/AC = MN/BC, soit 3/5 = 2,4/AC = MN/6.<br>AC = 5 × 2,4 ÷ 3 = 4 cm ; MN = 3 × 6 ÷ 5 = 3,6 cm."],
+["Réciproque de Thalès","A, M, B et A, N, C sont alignés dans cet ordre. AM = 3 cm, AB = 8 cm, AN = 4 cm, AC = 10 cm. (MN) et (BC) sont-elles parallèles ?","AM/AB = 3/8 = 0,375 et AN/AC = 4/10 = 0,4.<br>AM/AB ≠ AN/AC, donc les droites (MN) et (BC) ne sont pas parallèles."],
+["Triangles semblables","ABC : AB = 4, BC = 6, AC = 5. DEF : DE = 8, EF = 12, DF = 10. Les triangles sont-ils semblables ? Quel est le coefficient ?","DE/AB = 8/4 = 2 ; EF/BC = 12/6 = 2 ; DF/AC = 10/5 = 2.<br>Les longueurs des côtés sont proportionnelles, donc les triangles sont semblables.<br>DEF est un agrandissement de ABC de coefficient 2."],
+["Fractions","Calculer A = "+F(2,3)+" + "+F(5,6)+" × "+F(4,5)+" et donner le résultat sous forme simplifiée.","Priorité à la multiplication : 5/6 × 4/5 = 20/30 = 2/3.<br>A = 2/3 + 2/3 = 4/3."],
+["Fractions","Calculer B = ("+F(3,4)+" − "+F(1,2)+") ÷ "+F(5,8)+".","3/4 − 1/2 = 3/4 − 2/4 = 1/4.<br>B = 1/4 × 8/5 = 8/20 = 2/5."],
+["Puissances","Écrire D = "+F("2<sup>5</sup> × 2<sup>−3</sup>","2<sup>4</sup>")+" sous la forme 2<sup>n</sup>, puis en fraction.","D = 2<sup>5 + (−3) − 4</sup> = 2<sup>−2</sup> (car 5 − 3 − 4 = −2).<br>D = 2<sup>−2</sup> = 1/2² = 1/4."],
+["Notation scientifique","Calculer E = "+F("5 × 10<sup>−3</sup> × 4 × 10<sup>8</sup>","8 × 10<sup>2</sup>")+" en notation scientifique.","E = (5 × 4 ÷ 8) × 10<sup>−3 + 8 − 2</sup> = 2,5 × 10<sup>3</sup>."],
+["Calcul littéral","Développer et réduire F = (2x − 1)² − (x + 3)(x − 3).","(2x − 1)² = 4x² − 4x + 1 ; (x + 3)(x − 3) = x² − 9.<br>F = 4x² − 4x + 1 − x² + 9 = 3x² − 4x + 10."],
+["Calcul littéral","Factoriser G = (3x + 1)² − (3x + 1)(x − 2).","G = (3x + 1)[(3x + 1) − (x − 2)] = (3x + 1)(3x + 1 − x + 2)<br>G = (3x + 1)(2x + 3)."],
+["Calcul littéral","Factoriser H = 25x² − 16 puis K = 4x² + 20x + 25.","H = (5x)² − 4² = (5x − 4)(5x + 4).<br>K = (2x)² + 2 × 2x × 5 + 5² = (2x + 5)²."],
+["Statistiques","Notes d'une classe : 8 (2 élèves), 11 (3 élèves), 14 (4 élèves), 17 (1 élève). Calculer la moyenne, la médiane et l'étendue.","Effectif total : 2 + 3 + 4 + 1 = 10.<br>Moyenne = (8 × 2 + 11 × 3 + 14 × 4 + 17 × 1) ÷ 10 = 122 ÷ 10 = 12,2.<br>Effectifs cumulés : 2, 5, 9, 10. Effectif pair : médiane = moyenne des 5e (11) et 6e (14) valeurs = 12,5.<br>Étendue = 17 − 8 = 9."],
+["Grandeurs composées","Une piscine de 50 m³ est remplie par un tuyau de débit 20 L/min. Combien de temps faut-il ? (en h et min)","50 m³ = 50 000 L. Temps = 50 000 ÷ 20 = 2 500 min.<br>2 500 ÷ 60 ≈ 41,67 h, soit 41 h 40 min (41 × 60 = 2 460 ; 2 500 − 2 460 = 40)."],
+["Grandeurs composées","Un four de 2 500 W fonctionne 1 h 12 min. Calculer l'énergie consommée en kWh, puis le coût si 1 kWh coûte 0,20 €.","1 h 12 min = 1 + 12/60 = 1,2 h.<br>E = P × t = 2 500 × 1,2 = 3 000 Wh = 3 kWh.<br>Coût = 3 × 0,20 = 0,60 €."],
+["Problème type brevet","ABC est rectangle en A, AB = 6 cm, AC = 8 cm. M est sur [AB] avec AM = 3 cm, N est sur [AC] avec AN = 4 cm. 1) Calculer BC. 2) Montrer que (MN) // (BC). 3) Calculer MN.","1) ABC rectangle en A, d'après Pythagore : BC² = 36 + 64 = 100, BC = 10 cm.<br>2) A, M, B et A, N, C sont alignés dans le même ordre. AM/AB = 3/6 = 0,5 et AN/AC = 4/8 = 0,5. D'après la réciproque de Thalès, (MN) // (BC).<br>3) D'après le théorème de Thalès, MN/BC = 0,5, donc MN = 0,5 × 10 = 5 cm."]
+];
+const L="abcd",qs=document.getElementById('qs'),sc=document.getElementById('sc'),sc2=document.getElementById('sc2');
+let st={};try{st=JSON.parse(localStorage.getItem('brevetQ')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('brevetQ',JSON.stringify(st))}catch(e){}};
+qs.innerHTML=Q.map((q,i)=>`<div class="q" id="q${i}"><p><span class="n">${i+1}.</span><span class="tag">${q[0]}</span>${q[1]}</p><div class="opts">${q[2].map((o,j)=>`<button type="button" data-q="${i}" data-o="${j}">${L[j]}) ${o}</button>`).join('')}</div><p class="ex"><b></b> ${q[4]}</p></div>`).join('');
+document.getElementById('key').innerHTML='<b>Réponses du QCM :</b> '+Q.map((q,i)=>`${i+1}${L[q[3]]}`).join(' · ');
+function paint(){let ok=0,n=0;Q.forEach((q,i)=>{const el=document.getElementById('q'+i),a=st[i];el.classList.remove('done','wrong');el.style.display='';el.querySelectorAll('button').forEach((b,j)=>{b.className='';b.disabled=a!==undefined;if(a!==undefined){if(j===q[3])b.className='good';else if(j===a)b.className='bad'}});if(a!==undefined){n++;el.classList.add('done');const g=a===q[3];if(g)ok++;else el.classList.add('wrong');el.querySelector('.ex b').textContent=g?'Bien joué !':'Pas tout à fait.'}});const t=`QCM : ${ok} / ${n}`;sc.textContent=t;sc2.textContent=n===Q.length?`Terminé : ${ok} / ${Q.length}`:'';if(typeof vis==='function')vis()}
+qs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;st[b.dataset.q]=+b.dataset.o;save();paint()});
+document.getElementById('reset').onclick=()=>{st={};save();paint();qs.scrollIntoView({behavior:'smooth'})};
+let only=false,cat='';const vis=()=>Q.forEach((q,i)=>{const el=document.getElementById('q'+i);el.style.display=(only&&st[i]===q[3])||(cat&&q[0]!==cat)?'none':''});
+document.getElementById('onlyBad').onclick=e=>{only=!only;e.target.textContent=only?'Tout afficher':'Revoir mes erreurs';vis()};
+document.getElementById('flt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;document.querySelectorAll('#flt .btn').forEach(x=>x.classList.toggle('on',x===b));vis()});
+document.getElementById('mix').onclick=()=>{const c=[...qs.children];for(let i=c.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[c[i],c[j]]=[c[j],c[i]]}c.forEach(x=>qs.appendChild(x));qs.scrollIntoView({behavior:'smooth'})};
+document.getElementById('qh').textContent=`QCM : ${Q.length} questions`;
+document.getElementById('wh').textContent=`Exercices à rédiger (${W.length})`;document.getElementById('ws').innerHTML=W.map((w,i)=>`<div class="q"><p><span class="n">${i+1}.</span><span class="tag">${w[0]}</span>${w[1]}</p><details class="ans"><summary>Voir le corrigé</summary><p class="pen">${w[2]}</p></details></div>`).join('');
+paint();
+if(location.hash==='#print'){document.documentElement.classList.add('print');document.querySelectorAll('details').forEach(d=>d.open=true)}
+}
+</script>
+<style>
+.print nav,.print .bar,.print #flt{display:none}.print .key{display:block}.print body,html.print body{background:#fff;color:#1b2333}
+@media print{nav,.bar{display:none}.key{display:block}body{background:#fff;font-size:12.5px}.wrap{border-left:0}.q,.model,.ch,.steps li,.pit li{break-inside:avoid}section{padding-top:14px}h2{font-size:24px;break-after:avoid}header h1{font-size:30px}.opts button{min-height:0;padding:3px 8px;font-size:12.5px}.ans>summary{display:none}#exos{break-before:page}.wrap{max-width:none}.opts{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.q{padding:7px 10px;margin:6px 0}.q p{margin:0 0 5px}table{font-size:11px}td,th{padding:3px 4px}@page{size:A4;margin:11mm}}
+</style>
+</body>
+</html>
